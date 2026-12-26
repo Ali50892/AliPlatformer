@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>AliPlatformer</title>
+<style>
+@font-face{font-family:pixelon;src:url(pixelon.ttf) format("truetype"),url(data:font/ttf;base64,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) format("truetype")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#3a6d80}
+body{font-family:pixelon,monospace;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#game{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;image-rendering:pixelated}
+/* #ui is laid out in the game's design pixels and scaled to the screen */
+#ui{position:fixed;left:0;top:0;transform-origin:0 0;pointer-events:none}
+#ui img{image-rendering:pixelated;-webkit-user-drag:none}
+.screen{position:absolute;inset:0}
+.hidden{display:none!important}
+.txt,.cap,.box h2,.box p,.sm{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 2px 0 #000,2px 0 0 #000,0 -2px 0 #000,-2px 0 0 #000}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+button:active img{filter:brightness(.67)}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#logo{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%)}
+#row{position:absolute;left:0;right:0;top:52%;transform:translateY(-91px);display:flex;justify-content:center;gap:60px}
+.big{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:24px}
+.big img{width:158px;height:158px;display:block}
+#brand{position:absolute;right:16px;bottom:16px;font-size:22px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+#rotate{display:none;position:absolute;left:20px;right:20px;top:65%;text-align:center;font-size:26px}
+@media (orientation:portrait){#rotate{display:block}}
+#brand img{width:90px;image-rendering:auto}
+#pauseBtn{position:absolute;left:16px;top:16px;z-index:5}
+#pauseBtn img{display:block}
+#modal{position:absolute;inset:0;background:rgba(0,0,0,.59);display:flex;align-items:center;justify-content:center;pointer-events:auto;z-index:10}
+.box{border:10px solid transparent;border-image:url(MsgBox.png) 10 fill / 10px stretch;padding:28px;width:max-content;max-width:min(640px,calc(100% - 40px));text-align:center;display:flex;flex-direction:column;gap:20px}
+.box h2{font-size:34px;font-weight:400;line-height:1.2}
+.box p{font-size:22px;line-height:1.45;white-space:pre-line}
+.box .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.sm{min-width:130px;height:67px;padding:0 6px;font-size:26px;border:8px solid transparent;border-image:url(SmallBtn.png) 8 fill / 8px stretch;text-decoration:none;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.sm:active{filter:brightness(.67)}
+#pauseScreen{background:rgba(0,0,0,.5);pointer-events:auto}
+#pauseScreen h2{position:absolute;left:20px;right:20px;top:20%;text-align:center;font-size:44px;font-weight:400}
+#pauseScreen #row2{position:absolute;left:0;right:0;top:50%;transform:translateY(-91px);display:flex;justify-content:center;gap:40px}
+#toast{position:absolute;left:16px;top:50%;width:415px;height:145px;background:url(AchivementBorder.png) 0 0/100% 100%;color:#000;z-index:20;transform-origin:0 50%;opacity:0;visibility:hidden;transition:transform .45s ease,opacity .45s ease,visibility .45s;white-space:nowrap}
+#toast div{position:absolute;left:27px;transform-origin:0 50%;line-height:30px}
+#toastTitle{top:15px;font-size:22px;font-weight:700}
+#toastDesc{top:52px;font-size:15px}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="AliPlatformer level"></canvas>
+<div id="ui">
+  <div id="menu" class="screen">
+    <img id="logo" src="GameLogo.png" alt="AliPlatformer">
+    <div id="row">
+      <button class="big" id="playBtn"><img src="PlayBtn.png" alt=""><span class="cap">PLAY</span></button>
+      <button class="big" id="dlBtn"><img src="DownloadBtn.png" alt=""><span class="cap">DOWNLOAD</span></button>
+    </div>
+    <div id="rotate" class="txt">Turn your phone sideways for a bigger view</div>
+    <div id="brand"><span class="txt">Powered by:</span><img src="AxmolLogo.png" alt="Axmol"></div>
+  </div>
+  <button id="pauseBtn" class="hidden" aria-label="Pause"><img src="PauseBtn.png" alt=""></button>
+  <div id="pauseScreen" class="screen hidden">
+    <h2 class="txt">1st: get introduced</h2>
+    <div id="row2">
+      <button class="big" id="menuBtn"><img src="ExitBtn.png" alt=""><span class="cap">MENU</span></button>
+      <button class="big" id="resumeBtn"><img src="PlayBtn.png" alt=""><span class="cap">RESUME</span></button>
+      <button class="big" id="retryBtn"><img src="RetryBtn.png" alt=""><span class="cap">RETRY</span></button>
+    </div>
+  </div>
+  <div id="modal" class="hidden" role="dialog" aria-modal="true"><div class="box"><h2 id="boxTitle"></h2><p id="boxText"></p><div class="btns" id="boxBtns"></div></div></div>
+  <div id="toast" role="status"><div id="toastTitle"></div><div id="toastDesc"></div></div>
+</div>
+
+<script>
+"use strict";
+/* ===== PUT YOUR APK LINK HERE ===== */
+const DOWNLOAD_URL = "";
+
+/* ---------- tuning (same values as Constants.h) ---------- */
+const TILE=55, GROUND_H=110, MOVE_SPEED=280, GRAVITY=2700, JUMP_V=800, PW=34, PH=44, PSCALE=1.4,
+      CAM_X=400, JUMP_BUFFER=0.12, STEP=1/120, DEATH_TIME=1.1, PARALLAX=0.1, FADE=0.5;
+
+/* ---------- main level 1 (from MainLevels.cpp) ---------- */
+const LEVEL_NAME="1st: get introduced";
+const LEVEL=`level.name="1st: get introduced"
+start: x=2, y=0
+finish: x=70, y=0
+gravdown: x=6, y=0
+spike: x=7, y=0
+gravdown: x=11, y=0
+spike: x=12, y=0
+block: x=13, y=3
+block: x=13, y=4
+block: x=13, y=5
+block: x=13, y=6
+block: x=13, y=7
+block: x=13, y=8
+block: x=13, y=9
+block: x=13, y=10
+block: x=13, y=11
+block: x=14, y=3
+block: x=15, y=3
+gravdown: x=16, y=0
+block: x=16, y=3
+block: x=16, y=4
+block: x=17, y=0
+gravdown: x=17, y=1
+block: x=17, y=4
+block: x=17, y=5
+block: x=18, y=0
+block: x=18, y=1
+gravdown: x=18, y=2
+block: x=18, y=5
+block: x=18, y=6
+block: x=19, y=1
+block: x=19, y=2
+gravdown: x=19, y=3
+block: x=19, y=6
+block: x=19, y=7
+block: x=20, y=2
+block: x=20, y=3
+gravdown: x=20, y=4
+block: x=20, y=7
+block: x=21, y=3
+spike: x=21, y=4
+block: x=21, y=7
+block: x=22, y=3
+checkpoint: x=22, y=4
+block: x=22, y=7
+block: x=23, y=3
+gravdown: x=23, y=4
+block: x=23, y=7
+block: x=24, y=3
+spike: x=24, y=4
+block: x=24, y=7
+block: x=25, y=3
+gravdown: x=25, y=4
+block: x=25, y=7
+block: x=26, y=0
+block: x=26, y=1
+block: x=26, y=2
+block: x=26, y=3
+spike: x=26, y=4
+block: x=26, y=7
+block: x=26, y=8
+block: x=26, y=9
+block: x=26, y=10
+block: x=26, y=11
+block: x=27, y=3
+block: x=28, y=2
+block: x=28, y=3
+gravdown: x=28, y=4
+block: x=29, y=1
+block: x=29, y=2
+spike: x=29, y=3
+block: x=30, y=1
+spike: x=30, y=2
+block: x=31, y=0
+block: x=31, y=1
+gravdown: x=31, y=2
+block: x=32, y=0
+spike: x=32, y=1
+block: x=33, y=0
+spike: x=33, y=1
+block: x=34, y=0
+block: x=35, y=0
+checkpoint: x=35, y=1
+gravdown: x=38, y=0
+spike: x=39, y=0
+spike: x=40, y=0
+spike: x=45, y=0
+block: x=46, y=0
+coin: x=47, y=0
+block: x=47, y=1
+block: x=48, y=2
+spike: x=49, y=0
+block: x=49, y=3
+block: x=50, y=3
+spike: x=50, y=4
+spike: x=52, y=0
+spike: x=61, y=0
+spike: x=65, y=0
+checkpoint: x=56, y=0
+text: x=63, y=3, text="you win"
+gravdown: x=5, y=4
+text: x=8, y=4, text="= Jump from here"`;
+
+const objects=[]; let start={x:2,y:0}, finish={x:70,y:0};
+for(const line of LEVEL.split("\n")){
+  const m=line.match(/^(\w+): x=(\d+), y=(\d+)(?:, text="(.*)")?/); if(!m) continue;
+  const o={type:m[1],x:+m[2],y:+m[3],text:m[4]};
+  if(o.type==="start") start=o; else if(o.type==="finish") finish=o; else objects.push(o);
+}
+const rect=(x,y,w,h)=>({x,y,w,h});                       // y points UP, like in the game
+const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+const tile=o=>rect(o.x*TILE,GROUND_H+o.y*TILE,TILE,TILE);
+const blocks=objects.filter(o=>o.type==="block").map(tile);
+const spikes=objects.filter(o=>o.type==="spike").map(o=>rect(o.x*TILE+TILE/2-11,GROUND_H+o.y*TILE,22,28));
+const trig=o=>{const t=tile(o);return rect(t.x+8,t.y+8,TILE-16,TILE-16)};
+const coins=objects.filter(o=>o.type==="coin"), checks=objects.filter(o=>o.type==="checkpoint"),
+      portals=objects.filter(o=>o.type==="gravdown");
+const startX=start.x*TILE+TILE/2, finishX=finish.x*TILE+TILE/2;
+const finishRect=rect(finish.x*TILE,GROUND_H+finish.y*TILE,TILE,TILE*1.6);
+
+/* ---------- assets ---------- */
+const SRC={idle1:"character_idle_01.png",idle2:"character_idle_02.png",walk1:"character_walk_01.png",walk2:"character_walk_02.png",block:"block_01.png",spike:"spike.png",
+  coin:"coin.png",gravdown:"gravity_down.png",gravup:"gravity_up.png",checkpoint:"chkpnt.png",sky:"paralax_bg_02.png",ground:"paralax_ground_02.png",
+  bar:"progress_bar.png",fill:"progress_filling.png"};
+const IMG={};
+for(const k in SRC){IMG[k]=new Image();IMG[k].src=SRC[k];}
+
+/* ---------- screen ---------- */
+const $=id=>document.getElementById(id);
+const canvas=$("game"), ctx=canvas.getContext("2d"), ui=$("ui");
+let VW=1280, VH=720, S=1, DPR=1;
+function resize(){
+  const w=innerWidth, h=innerHeight;
+  S=Math.min(h/720,w/(w<h?720:900)); VW=w/S; VH=h/S; DPR=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(w*DPR); canvas.height=Math.round(h*DPR);
+  ui.style.width=VW+"px"; ui.style.height=VH+"px"; ui.style.transform=`scale(${S})`;
+}
+addEventListener("resize",resize); resize();
+
+/* ---------- save data + achievements ---------- */
+const SAVE_KEY="aliplatformer.achievements";
+const ACH={
+  complete:{title:"I DID IT!",desc:"Complete the demo level"},
+  download:{title:"DOWNLOAD NOW!",desc:"Download the game apk file"}
+};
+let unlocked=[];
+try{const v=JSON.parse(localStorage.getItem(SAVE_KEY)); if(Array.isArray(v)) unlocked=v;}catch(e){}
+const sound=new Audio("Achievement.MP3"); sound.preload="auto";
+const queue=[]; let showing=false;
+function unlock(id){
+  if(unlocked.includes(id)) return;
+  unlocked.push(id);
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(unlocked));}catch(e){}
+  queue.push(id); showNext();
+}
+function showNext(){
+  if(showing||!queue.length) return;
+  showing=true;
+  const a=ACH[queue.shift()], t=$("toast"), scale=Math.min(.85,VW*.6/415);
+  const off=`translate(${-415*scale-30}px,-50%) scale(${scale})`, on=`translate(0,-50%) scale(${scale})`;
+  t.style.transition="none"; t.style.transform=off; t.offsetWidth; t.style.transition="";
+  for(const [id,text] of [["toastTitle",a.title],["toastDesc",a.desc]]){
+    const el=$(id); el.textContent=text; el.style.transform="";
+    if(el.offsetWidth>366) el.style.transform=`scale(${366/el.offsetWidth})`;
+  }
+  Object.assign(t.style,{visibility:"visible",opacity:1,transform:on});
+  sound.currentTime=0; sound.play().catch(()=>{});
+  setTimeout(()=>{Object.assign(t.style,{visibility:"hidden",opacity:0,transform:off});
+    setTimeout(()=>{showing=false;showNext();},500);},3650);
+}
+
+/* ---------- message box ---------- */
+let modalName=null;
+function msgBox(name,title,text,buttons){
+  modalName=name; $("boxTitle").textContent=title; $("boxText").textContent=text;
+  const row=$("boxBtns"); row.textContent="";
+  for(const b of buttons){
+    const el=document.createElement(b.href?"a":"button");
+    el.className="sm"; el.textContent=b.text; el.style.pointerEvents="auto";
+    if(b.href){el.href=b.href; el.setAttribute("download","");}
+    el.onclick=()=>{if(!b.keep) closeBox(); b.run&&b.run();};
+    row.appendChild(el);
+  }
+  $("modal").classList.remove("hidden");
+}
+function closeBox(){modalName=null; $("modal").classList.add("hidden");}
+function toggleDownload(){
+  if(modalName==="download") return closeBox();
+  const info="Minimum supported android version: Lollipop (5.0)\n\nArchitecture: 32-bit android (armeabi-v7a), 64-bit android (arm64-v8a)";
+  msgBox("download","Download AliPlatformer for Android",info,[
+    {text:"Download",href:DOWNLOAD_URL||null,keep:!DOWNLOAD_URL,run(){
+      unlock("download");
+      if(!DOWNLOAD_URL) $("boxText").textContent=info+"\n\nThe download link is coming soon!";
+    }},
+    {text:"Close"}
+  ]);
+}
+$("modal").addEventListener("click",e=>{if(e.target===$("modal")&&modalName==="download") closeBox();});
+
+/* ---------- game state ---------- */
+let state="menu";                     // menu | run | dead | won
+let paused=false, deadTimer=0, jumpBuffer=0, acc=0, fade=0, menuT=0, skyOff=0;
+let got=new Set(), check=null, pieces=[], flash=0, deadPct=0, deadAge=0;
+const P={x:startX,y:GROUND_H,vy:0,grounded:true,left:false,walking:false,animT:0,frame:0,visible:true};
+const keys={left:false,right:false,jump:false}, pointers=new Map();
+const held=n=>keys[n]||[...pointers.values()].includes(n);
+function clearInput(){keys.left=keys.right=keys.jump=false; pointers.clear(); jumpBuffer=0;}
+
+function respawn(){
+  const x=check?check.x*TILE+TILE/2:startX, y=GROUND_H+(check?check.y:start.y)*TILE;
+  got=new Set(check?check.coins:[]);
+  Object.assign(P,{x,y,vy:0,grounded:true,left:false,walking:false,animT:0,frame:0,visible:true});
+  pieces=[]; jumpBuffer=0; acc=0;
+}
+function reset(){check=null; respawn();}
+function hud(){
+  $("menu").classList.toggle("hidden",state!=="menu");
+  $("pauseBtn").classList.toggle("hidden",state==="menu"||state==="won");
+  $("pauseScreen").classList.toggle("hidden",!paused);
+}
+function play(){closeBox(); reset(); clearInput(); state="run"; paused=false; hud();}
+function toMenu(){closeBox(); reset(); clearInput(); state="menu"; paused=false; fade=FADE; hud();}
+function setPaused(v){if(state==="menu"||state==="won") return; paused=v; clearInput(); hud();}
+
+function die(){
+  if(state!=="run") return;
+  state="dead"; deadTimer=DEATH_TIME; deadAge=0; flash=.35; deadPct=progress()*100; P.visible=false;
+  const img=frameImg();
+  for(let ry=0;ry<38;ry+=8) for(let rx=0;rx<31;rx+=8){
+    const w=Math.min(8,31-rx), h=Math.min(8,38-ry), ox=(rx+w/2-15.5)*(P.left?-1:1)*PSCALE;
+    pieces.push({img,rx,ry,w,h,left:P.left,x:P.x+ox,y:P.y+(38-ry-h/2)*PSCALE,
+      dx:ox*1.6+(Math.random()-.5)*220,dy:-(40+140*Math.random()),arc:60+140*Math.random(),
+      dur:.7+.5*Math.random(),spin:(Math.random()-.5)*12.6});
+  }
+}
+function win(){
+  state="won"; clearInput(); P.walking=false; hud();
+  unlock("complete");
+  msgBox("won","U DID IT!",`congratulations! you completed "${LEVEL_NAME}"!`,[
+    {text:"Replay the level",run:play},{text:"Menu",run:toMenu}]);
+}
+const progress=()=>Math.max(0,Math.min(1,(P.x-startX)/(finishX-startX)));
+const body=()=>rect(P.x-PW/2,P.y,PW,PH);
+
+function step(h){
+  if(jumpBuffer>0) jumpBuffer-=h;
+  if(P.grounded&&(jumpBuffer>0||held("jump"))){P.vy=JUMP_V;P.grounded=false;jumpBuffer=0;}
+  const dir=(held("right")?1:0)-(held("left")?1:0);
+  P.x+=dir*MOVE_SPEED*h;
+  for(const b of blocks) if(overlaps(body(),b)) P.x=dir>0?b.x-PW/2:b.x+b.w+PW/2;
+  P.x=Math.max(P.x,PW/2);
+  P.vy-=GRAVITY*h; P.y+=P.vy*h; P.grounded=false;
+  if(P.y<=GROUND_H&&P.vy<=0){P.y=GROUND_H;P.vy=0;P.grounded=true;}
+  for(const b of blocks) if(overlaps(body(),b)){
+    if(P.vy<=0){P.y=b.y+b.h;P.grounded=true;} else P.y=b.y-PH;
+    P.vy=0;
+  }
+  const me=body();
+  if(spikes.some(s=>overlaps(me,s))) return die();
+  for(const c of coins) if(!got.has(c)&&overlaps(me,trig(c))) got.add(c);
+  for(const c of checks) if((!check||check.obj!==c)&&overlaps(me,trig(c))) check={obj:c,x:c.x,y:c.y,coins:[...got]};
+  // the "gravity down" arrows only matter when upside down, and level 1 never flips the hero
+  const walking=dir!==0;
+  if(walking!==P.walking){P.walking=walking;P.animT=0;P.frame=0;}
+  if(walking) P.left=dir<0;
+  if(overlaps(me,finishRect)) win();
+}
+
+function update(dt){
+  menuT+=dt; fade=Math.max(0,fade-dt);
+  if(state==="menu") skyOff+=dt*25*PARALLAX;
+  if(paused) return;
+  flash=Math.max(0,flash-dt);
+  P.animT+=dt;
+  if(P.animT>=1){P.animT-=1;P.frame=P.walking?1:P.frame^1;}
+  if(state==="run"){
+    acc+=Math.min(dt,.05);
+    while(acc>=STEP&&state==="run"){step(STEP);acc-=STEP;}
+  }else if(state==="dead"){
+    deadTimer-=dt; deadAge+=dt;
+    if(deadTimer<=0){respawn();state="run";}
+  }
+}
+
+/* ---------- drawing (design pixels, origin top-left) ---------- */
+const frameImg=()=>IMG[(P.walking?"walk":"idle")+(P.frame+1)];
+function text(str,x,y,size,align="center"){
+  ctx.font=`${size}px pixelon, monospace`; ctx.textAlign=align; ctx.textBaseline="middle";
+  ctx.lineJoin="round"; ctx.lineWidth=5; ctx.strokeStyle="#000"; ctx.strokeText(str,x,y);
+  ctx.fillStyle="#fff"; ctx.fillText(str,x,y);
+}
+/* draw centred on (x,y) */
+function sprite(img,x,y,w,h,alpha=1){ctx.globalAlpha=alpha;ctx.drawImage(img,x-w/2,y-h/2,w,h);ctx.globalAlpha=1;}
+
+function draw(){
+  ctx.setTransform(S*DPR,0,0,S*DPR,0,0);
+  ctx.imageSmoothingEnabled=false;
+  const camX=Math.max(0,P.x-Math.min(CAM_X,VW*.36));
+  const sy=wy=>VH-wy;                           // world height -> screen y
+
+  // sky: the picture, then an upside-down copy above it, and so on
+  const k=720/452, tw=620*k;
+  const off=(camX*PARALLAX+skyOff)%tw;
+  for(let r=0;r*720<VH;r++) for(let x=-off;x<VW;x+=tw){
+    ctx.save(); ctx.translate(x,VH-r*720);
+    if(r%2){ctx.translate(0,-720);ctx.scale(1,-1);}
+    ctx.drawImage(IMG.sky,0,-720,tw+1,720); ctx.restore();
+  }
+
+  ctx.save(); ctx.translate(-camX,0);
+  const first=Math.floor(camX/TILE)-1, last=first+Math.ceil(VW/TILE)+3;
+  for(let c=first;c<last;c++){
+    ctx.drawImage(IMG.ground,c*TILE,sy(GROUND_H),TILE+.6,TILE+.6);
+    ctx.drawImage(IMG.ground,0,40,161,117,c*TILE,sy(GROUND_H-TILE),TILE+.6,TILE);
+  }
+  for(const o of objects){
+    if(o.x<first-6||o.x>last+6) continue;
+    const x=o.x*TILE+TILE/2, y=sy(GROUND_H+o.y*TILE+TILE/2);
+    switch(o.type){
+      case "block": sprite(IMG.block,x,y,TILE,TILE); break;
+      case "spike": sprite(IMG.spike,x,y,TILE*35/36,TILE); break;
+      case "gravdown": sprite(IMG.gravdown,x,y,TILE,TILE); break;
+      case "checkpoint": sprite(IMG.checkpoint,x,y,TILE,TILE,check&&check.obj===o?1:.5); break;
+      case "coin": if(!got.has(o)) sprite(IMG.coin,x,y,TILE*.85,TILE*.85); break;
+      case "text": text(o.text,x,y,26); break;
+    }
+  }
+  // finish flag
+  const fx=finishX, fy=GROUND_H+finish.y*TILE;
+  ctx.fillStyle="#e6e6e6"; ctx.fillRect(fx-3,sy(fy+TILE*1.6),6,TILE*1.6);
+  ctx.fillStyle="#ffcc1a"; ctx.beginPath(); ctx.moveTo(fx+3,sy(fy+TILE*1.6)); ctx.lineTo(fx+36,sy(fy+TILE*1.35));
+  ctx.lineTo(fx+3,sy(fy+TILE*1.1)); ctx.fill();
+
+  if(P.visible){
+    ctx.save(); ctx.translate(P.x,sy(P.y)); if(P.left) ctx.scale(-1,1);
+    ctx.drawImage(frameImg(),-31*PSCALE/2,-38*PSCALE,31*PSCALE,38*PSCALE); ctx.restore();
+  }
+  for(const q of pieces){
+    const t=deadAge/q.dur; if(t>=1) continue;
+    ctx.save(); ctx.globalAlpha=t<.5?1:2-2*t;
+    ctx.translate(q.x+q.dx*t,sy(q.y+q.dy*t+q.arc*4*t*(1-t))); ctx.rotate(q.spin*t); if(q.left) ctx.scale(-1,1);
+    ctx.drawImage(q.img,q.rx,q.ry,q.w,q.h,-q.w*PSCALE/2,-q.h*PSCALE/2,q.w*PSCALE,q.h*PSCALE); ctx.restore();
+  }
+  ctx.restore();
+
+  if(state!=="menu") drawHud();
+  if(flash>0){ctx.fillStyle=`rgba(255,40,40,${.51*flash/.35})`;ctx.fillRect(0,0,VW,VH);}
+  if(state==="dead"){
+    const t=Math.min(1,deadAge/.45), e=1+2.7*Math.pow(t-1,3)+1.7*Math.pow(t-1,2);   // ease-out-back
+    ctx.save(); ctx.translate(VW/2,VH*.45); ctx.scale(e,e); text(Math.floor(deadPct)+"%",0,0,80); ctx.restore();
+  }
+  if(fade>0){ctx.fillStyle=`rgba(0,0,0,${fade/FADE})`;ctx.fillRect(0,0,VW,VH);}
+}
+
+/* on-screen arrows: the gravity_up picture turned left / right / up */
+const PAD=100, MARGIN=24;
+const buttons=()=>{const y=VH-MARGIN-PAD/2;return[
+  {name:"left",x:MARGIN+PAD/2,y,rot:-Math.PI/2},{name:"right",x:MARGIN*2+PAD*1.5,y,rot:Math.PI/2},
+  {name:"jump",x:VW-MARGIN-PAD/2,y,rot:0}];};
+
+function drawHud(){
+  const p=state==="won"?1:progress(), narrow=VW<1150;
+  const bw=735*.55, bh=67*.55, by=narrow?106:36;        // narrow screens: bar goes under the level name
+  ctx.drawImage(IMG.fill,0,0,735*p||.01,67,VW/2-bw/2,by-bh/2,bw*p,bh);
+  ctx.drawImage(IMG.bar,VW/2-bw/2,by-bh/2,bw,bh);
+  text(Math.floor(p*100)+"%",VW/2+bw/2+12,by,24,"left");
+  text(LEVEL_NAME,94,narrow?48:36,24,"left");
+  sprite(IMG.coin,VW-40,by+50,33,33);
+  text(`${got.size}/${coins.length}`,VW-64,by+50,24,"right");
+  for(const b of buttons()){
+    ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.rot); sprite(IMG.gravup,0,0,PAD,PAD,.75); ctx.restore();
+  }
+}
+
+/* ---------- input ---------- */
+const KEYMAP={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",ArrowUp:"jump",KeyW:"jump",Space:"jump"};
+addEventListener("keydown",e=>{
+  if(e.code==="Escape"){
+    if(modalName==="download") closeBox(); else setPaused(!paused);
+    return;
+  }
+  const n=KEYMAP[e.code];
+  if(!n||state==="menu"||modalName||paused) return;
+  e.preventDefault(); keys[n]=true;
+  if(n==="jump"&&!e.repeat) jumpBuffer=JUMP_BUFFER;
+});
+addEventListener("keyup",e=>{const n=KEYMAP[e.code]; if(n) keys[n]=false;});
+function buttonAt(e){
+  const x=e.clientX/S, y=e.clientY/S, half=PAD/2+14;
+  const b=buttons().find(b=>Math.abs(x-b.x)<=half&&Math.abs(y-b.y)<=half);
+  return b?b.name:null;
+}
+canvas.addEventListener("pointerdown",e=>{
+  if(state==="menu"||state==="won"||paused) return;
+  e.preventDefault(); const n=buttonAt(e); pointers.set(e.pointerId,n);
+  if(n==="jump") jumpBuffer=JUMP_BUFFER;
+});
+canvas.addEventListener("pointermove",e=>{          // sliding a finger switches buttons
+  if(!pointers.has(e.pointerId)) return;
+  const n=buttonAt(e); if(n==="jump"&&pointers.get(e.pointerId)!=="jump") jumpBuffer=JUMP_BUFFER;
+  pointers.set(e.pointerId,n);
+});
+for(const t of ["pointerup","pointercancel"]) addEventListener(t,e=>pointers.delete(e.pointerId));
+addEventListener("contextmenu",e=>e.preventDefault());
+addEventListener("blur",clearInput);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&state!=="menu") setPaused(true);});
+
+const click=(id,fn)=>$(id).addEventListener("click",e=>{e.currentTarget.blur();fn();});
+click("playBtn",play); click("dlBtn",toggleDownload); click("pauseBtn",()=>setPaused(!paused));
+click("resumeBtn",()=>setPaused(false)); click("menuBtn",toMenu);
+click("retryBtn",()=>{setPaused(false);die();});
+
+/* ---------- loop ---------- */
+let prev=performance.now();
+function loop(now){
+  const dt=Math.min((now-prev)/1000,.1); prev=now;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+Promise.all([...Object.values(IMG).map(i=>i.decode()),document.fonts.load("24px pixelon")].map(p=>p.catch(()=>{}))).then(()=>{hud();requestAnimationFrame(loop);});
+</script>
+</body>
+</html>
